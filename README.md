@@ -26,19 +26,21 @@ cut short). Download it again and compare the SHA-256 with the value in the rele
 
 ## What's here
 
-Fill in the table when you publish a release. One row per file.
+Package ids and versions below are what the app's dependency manager shows once installed. The `.oudep` file names are not
+listed because I haven't seen the files; put the real names in the release.
 
-| File | What it is | Used for | Size | Original author / license |
+| Package id | Version | What it is | Used for | Original author / license |
 | --- | --- | --- | --- | --- |
-| `game-….oudep` | Retrained GAME note-extraction model | Editor → audio clip → Note extraction | ~300 MB | GAME by [openvpi](https://github.com/openvpi/GAME); retrained by sparky-commits1637 — check the license before sharing |
-| `moonshine-….oudep` | Moonshine speech recognition | Writes lyrics onto notes extracted from audio | _fill in_ | Moonshine AI — check the license |
-| `talkloid_pitch.onnx` (11.9 MB) | TalkLoid speech pitch model | Pitch curve after note extraction | 11.9 MB | sparky-commits1637 — check the license |
+| `autopitchcurve` | 1.3 | AutoPitch Curve model | Auto pitch (pitch curve generator) | UtauV by emeraldsingers (see the app's About page); check the license |
+| `game` | 1.0.3-medium-talkloid-step6000 | GAME fine-tuned on speech (step 6000) | Editor → audio clip → Note extraction | GAME by [openvpi](https://github.com/openvpi/GAME); fine-tuned by sparky-commits1637; check the license |
+| `moonshine-tiny` | 1.0 | Moonshine tiny speech recognition models (English) | Writes lyrics onto notes extracted from audio | Moonshine AI; check the license |
+| `wav2vec2` | 1.0 | wav2vec2 CTC aligner (ONNX) | Aligns lyrics to the moment each syllable is sung | wav2vec 2.0 by Meta AI; check the license |
+
+Not listed here: `pc_nsf_hifigan_44.1k_hop512_128bin_2025.02` (a vocoder). It is not part of this set.
 
 Notes:
-- TalkLoid is described in the app's patch notes as bundled inside the app (`Assets/Models`). If it is bundled, it does not need to be
-  published here. Only list it if you want people to have the raw file.
-- The exact file names, `oudep.yaml` ids and versions are not written here because they depend on how you packaged the files. Copy them from
-  the real files.
+- TalkLoid, the speech pitch model, is described in the app's patch notes as bundled inside the app, so it doesn't need to be published here.
+- Pack ids come from each file's `oudep.yaml`. If you rename a file, keep the id inside it unchanged, because the app installs by id.
 
 ## Checking a download
 
@@ -57,7 +59,7 @@ Compare the result with the release notes. If they differ, download again.
 Each model keeps the license of its original authors. Before re-publishing one here, make sure its license allows redistribution.
 When it does not, link to the original source in the table above instead of attaching the file.
 
-- GAME — openvpi
+- UtauV (auto pitch) — emeraldsingers
+- GAME — openvpi; the speech fine-tune — sparky-commits1637
 - Moonshine — Moonshine AI
 - wav2vec 2.0 — Meta AI
-- TalkLoid and the retrained GAME model — sparky-commits1637
